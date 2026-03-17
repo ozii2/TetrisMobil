@@ -52,7 +52,6 @@ class Renderer {
     this.drawBoard(board);
 
     if (currentPiece) {
-      this.drawGhostPiece(currentPiece, ghostY);
       this.drawPiece(currentPiece);
     }
 
