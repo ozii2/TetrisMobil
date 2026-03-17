@@ -1,0 +1,449 @@
+/* ============================================
+   styles.css — Tatlı Candy Teması
+   ============================================ */
+
+/* === Reset & Base === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  font-family: 'Nunito', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background: linear-gradient(145deg, #E8D5F5, #F5D5E0, #D5E8F5, #E0F5D5);
+  background-size: 400% 400%;
+  animation: bgShift 12s ease-in-out infinite;
+}
+
+@keyframes bgShift {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* === App Container === */
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  max-width: 540px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 6px;
+  position: relative;
+}
+
+/* === Header === */
+#header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 16px;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 12px rgba(180, 140, 200, 0.2);
+}
+
+.game-title {
+  font-size: 1.3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #C9A0DC, #F0A0A0, #F7E07C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 2px;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(180, 140, 200, 0.15);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+  box-shadow: 0 1px 3px rgba(180, 140, 200, 0.15);
+}
+
+/* === Score Panel === */
+#score-panel {
+  display: flex;
+  justify-content: space-around;
+  padding: 4px 8px;
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 14px;
+  margin-bottom: 4px;
+  box-shadow: 0 2px 10px rgba(180, 140, 200, 0.15);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #A088B0;
+  letter-spacing: 0.5px;
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #6B4F7A;
+}
+
+/* === Game Area === */
+#game-area {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  margin-bottom: 4px;
+}
+
+#board-container {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border-radius: 16px;
+  box-shadow:
+    0 4px 20px rgba(180, 140, 200, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+  padding: 2px;
+}
+
+#game-canvas {
+  display: block;
+  border-radius: 10px;
+}
+
+#side-panel {
+  width: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.side-box {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 2px 10px rgba(180, 140, 200, 0.15);
+}
+
+.side-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #A088B0;
+  letter-spacing: 0.5px;
+}
+
+#next-canvas {
+  display: block;
+  max-width: 100%;
+}
+
+/* === Bottom Area (Controls + Next Piece) === */
+#bottom-area {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: env(safe-area-inset-bottom, 8px);
+}
+
+/* === Controls === */
+#controls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.control-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.ctrl-btn {
+  border: none;
+  border-radius: 18px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s, box-shadow 0.08s;
+  position: relative;
+  overflow: hidden;
+}
+
+.ctrl-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0));
+  border-radius: 18px 18px 0 0;
+  pointer-events: none;
+}
+
+.ctrl-btn:active {
+  transform: scale(0.9) translateY(2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Sol & Sağ butonlar */
+.ctrl-dir {
+  width: 68px;
+  height: 58px;
+  background: linear-gradient(145deg, #B8D8F0, #90B8D8);
+  color: #4A7090;
+  box-shadow: 0 4px 12px rgba(100, 150, 200, 0.35), 0 2px 4px rgba(100, 150, 200, 0.2);
+}
+
+/* Aşağı butonu */
+.ctrl-down {
+  width: 68px;
+  height: 58px;
+  background: linear-gradient(145deg, #A8E8B0, #80C888);
+  color: #407848;
+  box-shadow: 0 4px 12px rgba(100, 180, 120, 0.35), 0 2px 4px rgba(100, 180, 120, 0.2);
+}
+
+/* Döndür butonu */
+.ctrl-rotate {
+  width: 68px;
+  height: 58px;
+  background: linear-gradient(145deg, #E0C0F0, #C898E0);
+  color: #6A4880;
+  box-shadow: 0 4px 12px rgba(160, 120, 200, 0.35), 0 2px 4px rgba(160, 120, 200, 0.2);
+  font-size: 1.6rem;
+}
+
+/* Hard drop butonu */
+.ctrl-harddrop {
+  width: 180px;
+  height: 48px;
+  background: linear-gradient(145deg, #F0C0A0, #E0A080);
+  color: #7A5030;
+  box-shadow: 0 4px 12px rgba(200, 140, 100, 0.35), 0 2px 4px rgba(200, 140, 100, 0.2);
+  font-size: 1.3rem;
+  letter-spacing: 2px;
+}
+
+/* === Overlays === */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(230, 210, 240, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  animation: fadeIn 0.3s ease;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.overlay-content {
+  text-align: center;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  box-shadow: 0 8px 30px rgba(180, 140, 200, 0.3);
+  max-width: 300px;
+  width: 85%;
+}
+
+.overlay-title {
+  font-size: 2rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #C9A0DC, #F0A0A0, #F7E07C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.overlay-sub {
+  font-size: 0.9rem;
+  color: #A088B0;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.overlay-stats {
+  margin: 16px 0;
+  font-size: 1.1rem;
+  color: #6B4F7A;
+}
+
+.overlay-stats strong {
+  font-weight: 800;
+  color: #C9A0DC;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 16px;
+  padding: 14px 40px;
+  font-size: 1.2rem;
+  font-weight: 800;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  background: linear-gradient(145deg, #C9A0DC, #A078C0);
+  color: white;
+  box-shadow: 0 4px 15px rgba(160, 120, 200, 0.4);
+  transition: transform 0.1s, box-shadow 0.1s;
+  letter-spacing: 1px;
+}
+
+.action-btn:active {
+  transform: scale(0.95);
+  box-shadow: 0 2px 8px rgba(160, 120, 200, 0.3);
+}
+
+/* === Yeni Rekor Toast === */
+.new-record-toast {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #7A4800;
+  font-size: 1.3rem;
+  font-weight: 900;
+  padding: 12px 28px;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(255, 180, 0, 0.5);
+  z-index: 200;
+  opacity: 0;
+  transition: opacity 0.4s, transform 0.4s;
+  pointer-events: none;
+  letter-spacing: 1px;
+}
+
+.new-record-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  animation: toastBounce 0.5s ease;
+}
+
+.new-record-toast.hidden {
+  display: none;
+}
+
+@keyframes toastBounce {
+  0% { transform: translateX(-50%) scale(0.5) translateY(-20px); opacity: 0; }
+  50% { transform: translateX(-50%) scale(1.15) translateY(0); }
+  70% { transform: translateX(-50%) scale(0.95) translateY(0); }
+  100% { transform: translateX(-50%) scale(1) translateY(0); opacity: 1; }
+}
+
+/* === Game Over Rekor Rozeti === */
+.gameover-record {
+  font-size: 1.1rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: #7A4800;
+  padding: 8px 20px;
+  border-radius: 14px;
+  margin-bottom: 10px;
+  display: inline-block;
+  animation: recordPulse 1.5s ease-in-out infinite;
+  box-shadow: 0 4px 15px rgba(255, 180, 0, 0.4);
+}
+
+.gameover-record.hidden {
+  display: none;
+}
+
+@keyframes recordPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 4px 15px rgba(255, 180, 0, 0.4); }
+  50% { transform: scale(1.05); box-shadow: 0 6px 25px rgba(255, 180, 0, 0.6); }
+}
+
+/* === Responsive === */
+@media (max-height: 600px) {
+  #app { padding: 4px; }
+  #header { padding: 4px 10px; margin-bottom: 4px; }
+  .game-title { font-size: 1rem; }
+  #score-panel { padding: 4px 6px; margin-bottom: 4px; }
+  .stat-label { font-size: 0.55rem; }
+  .stat-value { font-size: 0.85rem; }
+  .ctrl-btn { border-radius: 14px; }
+  .ctrl-dir, .ctrl-down, .ctrl-rotate { width: 60px; height: 50px; font-size: 1.2rem; }
+  .ctrl-harddrop { width: 150px; height: 42px; font-size: 1.1rem; }
+}
+
+@media (min-height: 800px) {
+  .ctrl-dir, .ctrl-down, .ctrl-rotate { width: 76px; height: 64px; font-size: 1.6rem; }
+  .ctrl-harddrop { width: 200px; height: 54px; font-size: 1.4rem; }
+  .control-row { gap: 14px; }
+}

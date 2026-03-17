@@ -1,0 +1,11 @@
+{
+  "appId": "com.tetris.candy",
+  "appName": "Tetris",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "backgroundColor": "#E8D5F5"
+  }
+}

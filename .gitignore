@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+
+# Android and Capacitor
+android/build/
+android/app/build/
+android/.gradle/
+android/app/.cxx/
+android/local.properties
+.capacitor/
+www/

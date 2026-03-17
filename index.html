@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#E8D5F5">
+  <title>Tetris 🎮</title>
+  <link rel="icon" type="image/png" href="assets/images/icon-512.png">
+  <link rel="apple-touch-icon" href="assets/images/icon-512.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Üst Bar -->
+    <header id="header">
+      <h1 class="game-title">🎮 TETRIS</h1>
+      <div class="header-buttons">
+        <button id="btn-sound" class="icon-btn" aria-label="Ses">🔊</button>
+        <button id="btn-pause" class="icon-btn" aria-label="Duraklat">⏸</button>
+      </div>
+    </header>
+
+    <!-- Skor Paneli -->
+    <div id="score-panel">
+      <div class="stat">
+        <span class="stat-label">Skor</span>
+        <span id="score-value" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Seviye</span>
+        <span id="level-value" class="stat-value">1</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Satır</span>
+        <span id="lines-value" class="stat-value">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">En Yüksek</span>
+        <span id="high-value" class="stat-value">0</span>
+      </div>
+    </div>
+
+    <!-- Oyun Alanı -->
+    <div id="game-area">
+      <div id="board-container">
+        <canvas id="game-canvas"></canvas>
+      </div>
+    </div>
+
+    <!-- Alt Alan: Kontrol Butonları + Sıradaki -->
+    <div id="bottom-area">
+      <div id="controls">
+        <div class="control-row">
+          <button id="btn-left" class="ctrl-btn ctrl-dir" aria-label="Sol">◀</button>
+          <button id="btn-drop" class="ctrl-btn ctrl-down" aria-label="Aşağı">▼</button>
+          <button id="btn-rotate" class="ctrl-btn ctrl-rotate" aria-label="Döndür">↻</button>
+          <button id="btn-right" class="ctrl-btn ctrl-dir" aria-label="Sağ">▶</button>
+        </div>
+        <div class="control-row">
+          <button id="btn-harddrop" class="ctrl-btn ctrl-harddrop" aria-label="Düşür">⏬</button>
+        </div>
+      </div>
+      <div id="side-panel">
+        <div class="side-box">
+          <span class="side-label">Sıradaki</span>
+          <canvas id="next-canvas"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menü Overlay -->
+    <div id="menu-overlay" class="overlay">
+      <div class="overlay-content">
+        <h2 class="overlay-title">🎮 TETRIS</h2>
+        <p class="overlay-sub">Tatlı Candy Versiyonu</p>
+        <button id="btn-start" class="action-btn">Oyna! 🎯</button>
+      </div>
+    </div>
+
+    <!-- Yeni Rekor Bildirimi -->
+    <div id="new-record-toast" class="new-record-toast hidden">
+      🎉 YENİ REKOR!
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="gameover-overlay" class="overlay hidden">
+      <div class="overlay-content">
+        <div id="gameover-record" class="gameover-record hidden">🏆 YENİ REKOR! 🏆</div>
+        <h2 class="overlay-title" id="gameover-title">Oyun Bitti!</h2>
+        <div class="overlay-stats">
+          <p>Skor: <strong id="final-score">0</strong></p>
+          <p>En Yüksek: <strong id="final-high">0</strong></p>
+        </div>
+        <button id="btn-restart" class="action-btn">Tekrar Oyna 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts (sıra önemli) -->
+  <script src="js/piece.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/scoring.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/input.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

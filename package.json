@@ -1,0 +1,16 @@
+{
+  "name": "tetris-mobile",
+  "version": "1.0.0",
+  "description": "Mobil Tetris Oyunu - Tatlı Candy Teması",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@capacitor/android": "^5.7.8",
+    "@capacitor/cli": "^5.7.8",
+    "@capacitor/core": "^5.7.8"
+  }
+}
